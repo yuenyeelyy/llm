@@ -9,7 +9,7 @@ export function DraftResult({answer,onEvidence}:{answer:Answer;onEvidence:(id:st
  const failed=answer.metrics.verification_failed===true;
  async function copy(){try{await navigator.clipboard.writeText(text);setCopied(true);setCopyError('')}catch{setCopyError('Copy was unavailable. Select the message text and copy it manually.')}}
  return <div className="draft-result">
- {failed&&<p className="notice" role="status">{answerFailureNotice(answer)}</p>}
+ {failed&&<p className="notice" role="status">{answerFailureNotice(answer,'draft')}</p>}
  {!failed&&answer.draft_message&&<section className="draft-message-card" aria-label="Proposed message">
   <div className="section-title"><div><small>YOUR MESSAGE</small><h3>Proposed message</h3></div><button type="button" className="primary" onClick={copy} disabled={!text.trim()} aria-label="Copy message">{copied?<Check size={14}/>:<Copy size={14}/>} {copied?'Copied':'Copy message'}</button></div>
   <label className="sr-only" htmlFor="proposed-message">Edit your message</label><textarea id="proposed-message" rows={5} value={text} maxLength={1200} onChange={e=>{setText(e.target.value);setCopied(false)}}/>
